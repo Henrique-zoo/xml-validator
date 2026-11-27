@@ -10,3 +10,4 @@
 /tests/common/
 /tests/validation.rs
 /tests/local/
+/crates/sdp-core/tests/validation.rs

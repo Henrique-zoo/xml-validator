@@ -130,6 +130,6 @@ fn nanossegundos(duracao: chrono::TimeDelta) -> i128 {
 mod testes_locais {
     include!(concat!(
         env!("CARGO_MANIFEST_DIR"),
-        "/tests/local/validation/tempos_descontos.rs"
+        "/../../tests/local/validation/tempos_descontos.rs"
     ));
 }

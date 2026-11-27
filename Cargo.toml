@@ -1,14 +1,21 @@
-[package]
-name = "xml_transformer"
+[workspace]
+members = [
+    "crates/sdp-cli",
+    "crates/sdp-core",
+    "crates/sdp-ide",
+    "crates/sdp-lsp",
+]
+default-members = ["crates/sdp-cli"]
+resolver = "3"
+
+[workspace.package]
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.93"
 
-[features]
-# Requer os arquivos e testes privados mantidos somente na máquina local.
-local-tests = []
-
-[dependencies]
+[workspace.dependencies]
+sdp-core = { path = "crates/sdp-core" }
+sdp-ide = { path = "crates/sdp-ide" }
 chrono = { version = "0.4.45", features = ["serde"] }
 csv = "1.4.0"
 quick-xml = { version = "0.42.0", features = ["serialize"] }

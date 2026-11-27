@@ -1,0 +1,12 @@
+[package]
+name = "sdp-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[features]
+# Inclui os testes privados da CLI e do núcleo.
+local-tests = ["sdp-core/local-tests"]
+
+[dependencies]
+sdp-core.workspace = true

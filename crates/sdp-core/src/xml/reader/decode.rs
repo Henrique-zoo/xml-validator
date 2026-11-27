@@ -802,6 +802,6 @@ pub fn parse_atracacoes<'xml>(
 mod testes_locais {
     include!(concat!(
         env!("CARGO_MANIFEST_DIR"),
-        "/tests/local/xml/reader/decode.rs"
+        "/../../tests/local/xml/reader/decode.rs"
     ));
 }

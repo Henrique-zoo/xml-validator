@@ -2,16 +2,16 @@
 //! O catálogo é carregado uma vez por execução; cada arquivo tem seu próprio
 //! interner e mapas, liberados antes de carregar o documento seguinte.
 
+use sdp_core::{interner::Interner, validation::Validador, xml::reader::parse_atracacoes};
 use std::{
     ffi::OsString,
     io::{self, IsTerminal, Write},
     path::{Path, PathBuf},
     process::ExitCode,
 };
-use xml_transformer::{interner::Interner, validation::Validador, xml::reader::parse_atracacoes};
 
 /// Contrato da linha de comando, também apresentado em erros de uso.
-const USO: &str = "Uso: xml_transformer [--sem-cores] <arquivo.xml> [outros.xml ...]\n\
+const USO: &str = "Uso: sdp-cli [--sem-cores] <arquivo.xml> [outros.xml ...]\n\
 Valida arquivos localmente, sem modificá-los. Use -- antes de nomes iniciados por '-'.\n\
 Saída: 0 = válido; 1 = erro semântico; 2 = uso, I/O ou parsing. Em lote, prevalece o maior código.";
 

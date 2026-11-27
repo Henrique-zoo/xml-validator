@@ -8,15 +8,34 @@ campos ausentes no documento original.
 O escopo desta entrega é a **CLI de validação offline**. A ferramenta não
 modifica arquivos. Transformação, serialização de saída e GUI não fazem parte
 deste escopo; os módulos reservados para escrita permanecem sem implementação.
+As crates de integração com editores e de servidor LSP também estão reservadas,
+sem implementação funcional por enquanto.
+
+## Workspace
+
+A raiz é um workspace virtual: concentra os membros, as versões de dependências
+e o `Cargo.lock`, sem definir um pacote próprio.
+
+| Crate | Responsabilidade | Dependência interna |
+| --- | --- | --- |
+| `sdp-core` | Parsing, modelos, interner, catálogos, validação e diagnósticos. | Nenhuma. |
+| `sdp-cli` | Leitura de arquivos, execução em lote e apresentação no terminal. | `sdp-core` |
+| `sdp-ide` | Camada reservada para estado e análise de documentos em editores. | `sdp-core` |
+| `sdp-lsp` | Executável reservado para o protocolo LSP. | `sdp-ide` |
+
+O núcleo e seu catálogo incorporado ficam em `crates/sdp-core`. A CLI é o membro
+padrão: `cargo run` na raiz executa `sdp-cli`. Use `--workspace` para verificar
+todas as crates ou `-p <nome>` para selecionar uma delas. `sdp-lsp` informa que
+ainda não está implementado e encerra com código 2.
 
 ## Executar
 
 Requer Rust 1.93 ou posterior (edição 2024 e `std::fmt::from_fn`).
 
 ```console
-cargo build --release
-cargo run --release -- arquivo.xml --sem-cores
-cargo run --release -- --sem-cores porto.xml terminal.xml
+cargo build --workspace --release
+cargo run -p sdp-cli --release -- arquivo.xml --sem-cores
+cargo run -p sdp-cli --release -- --sem-cores porto.xml terminal.xml
 ```
 
 Opções podem aparecer antes ou depois dos caminhos. `--help` mostra a ajuda;
@@ -93,7 +112,7 @@ ao validador. Textos repetitivos são `TextoId`; os demais são empréstimos
 `&str`. A ordenação de IDs é interna à tabela, não uma ordenação lexical.
 
 ```rust
-use xml_transformer::{
+use sdp_core::{
     interner::Interner,
     validation::Validador,
     xml::reader::parse_atracacoes,
@@ -154,25 +173,32 @@ aceitação pelo SDP.
 ## Verificação
 
 ```console
-cargo test
-cargo doc --no-deps
-cargo fmt --check
+cargo test --workspace
+cargo doc --workspace --no-deps
+cargo fmt --all --check
 ```
 
 Os testes versionados são autocontidos: usam dados sintéticos escritos no código
-e não exigem XMLs de produção. `tests/cli.rs` exercita o executável com arquivos
-temporários gerados pelo próprio teste.
+e não exigem XMLs de produção. Os testes unitários do núcleo estão junto aos
+módulos em `crates/sdp-core/src`; `crates/sdp-cli/tests/cli.rs` exercita o
+executável com arquivos temporários gerados pelo próprio teste.
+
+```console
+cargo test -p sdp-core
+cargo test -p sdp-cli --test cli
+```
 
 XMLs, XSDs, o manual SDP e os testes dependentes desses arquivos são locais e
 não são versionados. Quando presentes na máquina, os testes privados ficam em
-`tests/local`, `tests/common` e `tests/validation.rs`. A feature `local-tests`
-habilita sua compilação; ela só deve ser usada onde esses arquivos estiverem
-disponíveis.
+`tests/local`, `tests/common` e `crates/sdp-core/tests/validation.rs`. Os arquivos
+XML de apoio continuam na raiz do workspace. A feature `local-tests`, declarada
+em `sdp-core` e encaminhada por `sdp-cli`, habilita a compilação dos testes
+privados; ela só deve ser usada onde esses arquivos estiverem disponíveis.
 
 ```console
-cargo test --features local-tests
-cargo test --release --features local-tests parses_large_generated_dpworld_tup_document -- --ignored
+cargo test --workspace --features local-tests
+cargo test -p sdp-core --release --features local-tests parses_large_generated_dpworld_tup_document -- --ignored
 ```
 
-Uma cópia limpa do repositório pode executar `cargo test`, `cargo fmt --check`
-e `cargo doc --no-deps` sem esses arquivos privados.
+Uma cópia limpa do repositório pode executar os comandos de verificação do
+workspace sem esses arquivos privados, desde que `local-tests` não seja habilitada.

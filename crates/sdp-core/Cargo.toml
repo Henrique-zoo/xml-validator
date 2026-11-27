@@ -1,0 +1,17 @@
+[package]
+name = "sdp-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[features]
+# Requer os arquivos e testes privados mantidos somente na máquina local.
+local-tests = []
+
+[dependencies]
+chrono.workspace = true
+csv.workspace = true
+quick-xml.workspace = true
+serde.workspace = true
+serde_repr.workspace = true
+stdbr.workspace = true

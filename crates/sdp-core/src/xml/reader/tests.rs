@@ -293,6 +293,6 @@ fn parses_optional_structures_from_the_xml_vocabulary() {
 mod arquivos_locais {
     include!(concat!(
         env!("CARGO_MANIFEST_DIR"),
-        "/tests/local/reader.rs"
+        "/../../tests/local/reader.rs"
     ));
 }

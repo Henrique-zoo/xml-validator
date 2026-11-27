@@ -200,6 +200,6 @@ pub(super) fn validar_documento(
 mod testes_locais {
     include!(concat!(
         env!("CARGO_MANIFEST_DIR"),
-        "/tests/local/validation/documento.rs"
+        "/../../tests/local/validation/documento.rs"
     ));
 }

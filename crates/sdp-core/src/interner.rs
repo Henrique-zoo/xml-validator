@@ -90,7 +90,7 @@ impl TextoId {
 /// # Exemplos
 ///
 /// ```rust
-/// use xml_transformer::interner::{Entry, Interner};
+/// use sdp_core::interner::{Entry, Interner};
 ///
 /// let mut interner = Interner::new();
 ///
@@ -180,7 +180,7 @@ pub enum Entry<'entry, 'xml> {
 /// # Exemplos
 ///
 /// ```rust
-/// use xml_transformer::interner::Interner;
+/// use sdp_core::interner::Interner;
 ///
 /// let mut interner = Interner::new();
 /// let primeiro = interner.entry("nome").or_insert();
@@ -224,7 +224,7 @@ impl<'xml> Interner<'xml> {
     /// # Exemplos
     ///
     /// ```rust
-    /// use xml_transformer::interner::Interner;
+    /// use sdp_core::interner::Interner;
     ///
     /// let mut interner = Interner::new();
     /// let id = interner.entry("elemento").or_insert();
@@ -267,7 +267,7 @@ impl<'xml> Interner<'xml> {
     /// # Exemplos
     ///
     /// ```rust
-    /// use xml_transformer::interner::{Entry, Interner};
+    /// use sdp_core::interner::{Entry, Interner};
     ///
     /// let mut interner = Interner::new();
     /// let id = interner.entry("nome").or_insert();
@@ -316,7 +316,7 @@ impl<'xml> Interner<'xml> {
     /// # Exemplos
     ///
     /// ```rust
-    /// use xml_transformer::interner::Interner;
+    /// use sdp_core::interner::Interner;
     ///
     /// let mut interner = Interner::new();
     /// let id = interner.entry("atributo").or_insert();
@@ -367,7 +367,7 @@ impl<'entry, 'xml> Entry<'entry, 'xml> {
     /// # Exemplos
     ///
     /// ```rust
-    /// use xml_transformer::interner::Interner;
+    /// use sdp_core::interner::Interner;
     ///
     /// let mut interner = Interner::new();
     /// let id1 = interner.entry("nome").or_insert();

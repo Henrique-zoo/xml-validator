@@ -122,6 +122,6 @@ pub(super) fn validar_residuos(
 mod testes_locais {
     include!(concat!(
         env!("CARGO_MANIFEST_DIR"),
-        "/tests/local/validation/residuos.rs"
+        "/../../tests/local/validation/residuos.rs"
     ));
 }

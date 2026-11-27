@@ -36,7 +36,7 @@ impl Drop for Arquivos {
 
 /// Instancia o binário compilado pelo Cargo para este pacote.
 fn cli() -> Command {
-    Command::new(env!("CARGO_BIN_EXE_xml_transformer"))
+    Command::new(env!("CARGO_BIN_EXE_sdp-cli"))
 }
 
 #[test]
@@ -137,5 +137,8 @@ fn marcador_literal_admite_nome_iniciado_por_hifen() {
 
 #[cfg(feature = "local-tests")]
 mod arquivos_locais {
-    include!(concat!(env!("CARGO_MANIFEST_DIR"), "/tests/local/cli.rs"));
+    include!(concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../../tests/local/cli.rs"
+    ));
 }

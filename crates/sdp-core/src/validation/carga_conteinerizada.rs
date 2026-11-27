@@ -273,6 +273,6 @@ fn validar_campos_carga_vazia(
 mod testes_locais {
     include!(concat!(
         env!("CARGO_MANIFEST_DIR"),
-        "/tests/local/validation/carga_conteinerizada.rs"
+        "/../../tests/local/validation/carga_conteinerizada.rs"
     ));
 }

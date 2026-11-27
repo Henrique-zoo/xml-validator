@@ -1035,6 +1035,6 @@ mod tests {
 mod testes_locais {
     include!(concat!(
         env!("CARGO_MANIFEST_DIR"),
-        "/tests/local/validation/atracacao.rs"
+        "/../../tests/local/validation/atracacao.rs"
     ));
 }
